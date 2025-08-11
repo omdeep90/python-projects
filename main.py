@@ -7,6 +7,7 @@ pdf.set_auto_page_break(auto=False, margin=0)
 df = pd.read_csv("topics.csv")
 
 for index, row in df.iterrows():
+
     pdf.add_page()
 
     pdf.set_font(family="Times", style="B", size=24)
@@ -14,6 +15,12 @@ for index, row in df.iterrows():
 
     pdf.cell(w=0,h=12,txt=row["Topic"], align="L",ln=1)
     pdf.line(10,22,200,22)
+
+    # ---- ADD MAIN CONTENT HERE ----
+    pdf.ln(10)  # small space after header
+    pdf.set_font(family="Times", style="", size=12)
+    pdf.set_text_color(0, 0, 0)
+    pdf.multi_cell(w=0, h=8, txt=f"This is the main content for the topic '{row['Topic']}'")
 
     # set the footer for the master page
     pdf.ln(266)
